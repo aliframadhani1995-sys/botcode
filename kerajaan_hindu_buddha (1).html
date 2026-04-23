@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Petualangan Kerajaan Hindu-Buddha 🏛️</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', 'Arial Rounded MT Bold', Arial, sans-serif;
+    background: #FFF8F0;
+    min-height: 100vh;
+    color: #3a2a1a;
+    overflow-x: hidden;
+  }
+
+  .screen { display: none; animation: pop .3s ease; }
+  .screen.on { display: block; }
+  @keyframes pop { from { opacity:0; transform:scale(.97) } to { opacity:1; transform:scale(1) } }
+
+  /* ===== HOME ===== */
+  .home { max-width: 480px; margin: 0 auto; padding: 16px; }
+
+  .home-header {
+    text-align: center;
+    background: linear-gradient(135deg, #FF8C00, #FFB300);
+    border-radius: 20px;
+    padding: 24px 16px 20px;
+    margin-bottom: 16px;
+    color: white;
+  }
+  .mascot-big { font-size: 56px; display: block; animation: wobble 2s infinite; }
+  @keyframes wobble { 0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)} }
+  .game-title { font-size: 22px; font-weight: 900; line-height: 1.25; margin: 8px 0 4px; }
+  .game-sub { font-size: 13px; font-weight: 700; opacity: 0.9; }
+
+  .score-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+  .score-pill {
+    background: white;
+    border-radius: 14px;
+    border: 2.5px solid #FFE0B2;
+    padding: 10px 8px;
+    text-align: center;
+  }
+  .score-num { font-size: 22px; font-weight: 900; color: #FF8C00; }
+  .score-lbl { font-size: 11px; color: #a07050; font-weight: 700; margin-top: 1px; }
+
+  .section-title { font-size: 15px; font-weight: 900; color: #c45c00; margin-bottom: 10px; }
+
+  .kingdom-list { display: flex; flex-direction: column; gap: 10px; }
+  .kcard {
+    background: white;
+    border-radius: 16px;
+    border: 2.5px solid #FFE0B2;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    transition: transform .15s, border-color .15s, box-shadow .15s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .kcard:hover { transform: translateY(-2px); border-color: #FF8C00; box-shadow: 0 4px 16px #FF8C0020; }
+  .kcard:active { transform: scale(.97); }
+  .kcard.done { border-color: #4caf50; background: #f1fff3; }
+  .kcard-emoji { font-size: 38px; flex-shrink: 0; }
+  .kcard-info { flex: 1; }
+  .kcard-name { font-size: 16px; font-weight: 900; color: #3a2a1a; }
+  .kcard-desc { font-size: 12px; color: #a07050; margin-top: 2px; line-height: 1.4; }
+  .kcard-right { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+  .kcard-crown { font-size: 22px; }
+  .kcard-arrow { font-size: 20px; color: #FF8C00; font-weight: 900; }
+
+  .footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: #b09070;
+    margin-top: 20px;
+    padding: 12px;
+    border-top: 2px dashed #FFE0B2;
+  }
+
+  /* ===== DETAIL ===== */
+  .det { max-width: 480px; margin: 0 auto; padding: 14px; }
+
+  .det-back {
+    background: none;
+    border: 2px solid #FFE0B2;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    color: #c45c00;
+    cursor: pointer;
+    padding: 8px 16px;
+    margin-bottom: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: white;
+    transition: background .15s;
+  }
+  .det-back:hover { background: #FFF3E0; }
+
+  .det-hero {
+    background: linear-gradient(135deg, #FF8C00, #FFB300);
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 14px;
+    color: white;
+  }
+  .det-avatar { font-size: 60px; margin-bottom: 8px; display: block; }
+  .det-name { font-size: 22px; font-weight: 900; }
+  .det-tagline { font-size: 13px; font-weight: 700; opacity: 0.9; margin-top: 4px; }
+
+  .bubble {
+    background: #FFF3E0;
+    border-radius: 16px;
+    border: 2px solid #FFE0B2;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: #5a3a1a;
+    position: relative;
+  }
+  .bubble-icon { font-size: 18px; margin-bottom: 6px; display: block; }
+
+  .facts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  .fact {
+    background: white;
+    border-radius: 12px;
+    border: 2px solid #FFE0B2;
+    padding: 10px 12px;
+  }
+  .fact-lbl { font-size: 11px; color: #a07050; font-weight: 700; margin-bottom: 3px; }
+  .fact-val { font-size: 13px; font-weight: 800; color: #3a2a1a; line-height: 1.3; }
+
+  .pen-section { background: white; border-radius: 16px; border: 2px solid #FFE0B2; padding: 14px 16px; margin-bottom: 14px; }
+  .pen-title { font-size: 14px; font-weight: 900; color: #c45c00; margin-bottom: 10px; }
+  .pen-item { display: flex; gap: 10px; margin-bottom: 10px; font-size: 13px; color: #5a3a1a; line-height: 1.55; }
+  .pen-item:last-child { margin-bottom: 0; }
+  .pen-dot { flex-shrink: 0; font-size: 18px; margin-top: 1px; }
+
+  .btn-main {
+    width: 100%;
+    padding: 16px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, #FF8C00, #FFB300);
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: transform .15s, filter .15s;
+    letter-spacing: 0.3px;
+  }
+  .btn-main:hover { filter: brightness(1.05); }
+  .btn-main:active { transform: scale(.97); }
+  .btn-main.green { background: linear-gradient(135deg, #43a047, #66bb6a); }
+  .btn-main.outline {
+    background: white;
+    color: #c45c00;
+    border: 2.5px solid #FF8C00;
+  }
+  .btn-main.outline:hover { background: #FFF3E0; }
+
+  /* ===== QUIZ ===== */
+  .quiz { max-width: 480px; margin: 0 auto; padding: 14px; }
+
+  .quiz-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    background: white;
+    border-radius: 14px;
+    border: 2px solid #FFE0B2;
+    padding: 10px 14px;
+  }
+  .quiz-back {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .quiz-kingdom {
+    background: linear-gradient(135deg, #FF8C00, #FFB300);
+    color: white;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .prog-wrap { flex: 1; height: 10px; background: #FFE0B2; border-radius: 10px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, #FF8C00, #FFB300); border-radius: 10px; transition: width .4s ease; }
+  .qnum { font-size: 13px; font-weight: 800; color: #c45c00; white-space: nowrap; flex-shrink: 0; }
+
+  .mascot-area {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .mascot-emoji { font-size: 48px; flex-shrink: 0; transition: all .2s; }
+  .speech-bubble {
+    background: white;
+    border: 2.5px solid #FFE0B2;
+    border-radius: 16px;
+    border-bottom-left-radius: 4px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #5a3a1a;
+    line-height: 1.5;
+    flex: 1;
+    position: relative;
+  }
+
+  .qbox {
+    background: white;
+    border-radius: 16px;
+    border: 2.5px solid #FFE0B2;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #3a2a1a;
+    line-height: 1.55;
+    margin-bottom: 12px;
+    min-height: 80px;
+  }
+
+  .opts { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+  .opt {
+    background: white;
+    border: 2.5px solid #FFE0B2;
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    color: #3a2a1a;
+    cursor: pointer;
+    text-align: left;
+    transition: all .15s;
+    width: 100%;
+    line-height: 1.4;
+  }
+  .opt:hover:not(:disabled) { border-color: #FF8C00; background: #FFF8F0; transform: translateX(3px); }
+  .opt:active:not(:disabled) { transform: scale(.98); }
+  .opt.correct { border-color: #4caf50; background: #e8f5e9; color: #2e7d32; }
+  .opt.wrong { border-color: #ef5350; background: #ffebee; color: #c62828; }
+  .opt:disabled { cursor: default; }
+
+  .feedback {
+    border-radius: 14px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.65;
+    margin-bottom: 12px;
+    display: none;
+  }
+  .feedback.on { display: block; }
+  .feedback.ok { background: #e8f5e9; border: 2.5px solid #4caf50; color: #1b5e20; }
+  .feedback.no { background: #ffebee; border: 2.5px solid #ef5350; color: #b71c1c; }
+
+  .btn-next {
+    width: 100%;
+    padding: 15px;
+    border-radius: 16px;
+    border: none;
+    background: linear-gradient(135deg, #FF8C00, #FFB300);
+    color: white;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    display: none;
+    transition: transform .15s, filter .15s;
+  }
+  .btn-next:hover { filter: brightness(1.05); }
+  .btn-next:active { transform: scale(.97); }
+
+  /* ===== RESULT ===== */
+  .res { max-width: 480px; margin: 0 auto; padding: 20px; text-align: center; }
+  .res-confetti { font-size: 28px; letter-spacing: 4px; margin-bottom: 8px; animation: shimmer 1s infinite alternate; }
+  @keyframes shimmer { from{opacity:.6} to{opacity:1} }
+  .res-trophy { font-size: 80px; margin: 8px 0; display: block; animation: bounce .5s ease; }
+  @keyframes bounce { 0%{transform:scale(.3)} 70%{transform:scale(1.15)} 100%{transform:scale(1)} }
+  .res-title { font-size: 26px; font-weight: 900; color: #c45c00; }
+  .res-score { font-size: 54px; font-weight: 900; color: #FF8C00; margin: 6px 0; }
+  .res-label { font-size: 14px; color: #a07050; font-weight: 700; margin-bottom: 4px; }
+  .res-stars { font-size: 34px; margin-bottom: 12px; }
+  .res-msg {
+    font-size: 15px;
+    color: #5a3a1a;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    background: #FFF3E0;
+    border-radius: 14px;
+    padding: 14px;
+    border: 2px solid #FFE0B2;
+  }
+  .res-stat { background: white; border-radius: 16px; border: 2.5px solid #FFE0B2; padding: 16px; margin-bottom: 16px; text-align: left; }
+  .res-stat-title { font-size: 14px; font-weight: 900; color: #c45c00; margin-bottom: 10px; }
+  .rs-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 2px dashed #FFE0B2; font-size: 14px; font-weight: 700; }
+  .rs-row:last-child { border: none; }
+  .res-btns { display: flex; flex-direction: column; gap: 10px; }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FFF8F0; }
+  ::-webkit-scrollbar-thumb { background: #FFD0A0; border-radius: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ========== HOME ========== -->
+<div class="screen on" id="sHome">
+  <div class="home">
+    <div class="home-header">
+      <span class="mascot-big">🧙</span>
+      <div class="game-title">Petualangan Kerajaan<br>Hindu-Buddha! 🏛️</div>
+      <div class="game-sub">📚 Belajar Seru · Kelas 7 SMP · IPS Sejarah</div>
+    </div>
+
+    <div class="score-row">
+      <div class="score-pill">
+        <div class="score-num" id="hScore">0</div>
+        <div class="score-lbl">✨ Poin</div>
+      </div>
+      <div class="score-pill">
+        <div class="score-num" id="hCrown">0/8</div>
+        <div class="score-lbl">👑 Mahkota</div>
+      </div>
+      <div class="score-pill">
+        <div class="score-num" id="hLevel">1</div>
+        <div class="score-lbl">⚡ Level</div>
+      </div>
+    </div>
+
+    <div class="section-title">⚔️ Pilih Kerajaanmu!</div>
+    <div class="kingdom-list" id="kList"></div>
+
+    <div class="footer-note">
+      💡 Tip: Baca materi dulu, baru jawab kuis!<br>
+      Kumpulkan semua 8 mahkota untuk jadi Raja Sejarah! 👑
+    </div>
+  </div>
+</div>
+
+<!-- ========== DETAIL ========== -->
+<div class="screen" id="sDet">
+  <div class="det">
+    <button class="det-back" onclick="go('sHome')">← Kembali</button>
+
+    <div class="det-hero">
+      <span class="det-avatar" id="dAva"></span>
+      <div class="det-name" id="dName"></div>
+      <div class="det-tagline" id="dTag"></div>
+    </div>
+
+    <div class="bubble">
+      <span class="bubble-icon">💬 Tentang Kerajaan Ini:</span>
+      <span id="dLore"></span>
+    </div>
+
+    <div class="section-title">📊 Info Penting</div>
+    <div class="facts-grid" id="dFacts"></div>
+
+    <div class="pen-section">
+      <div class="pen-title">🏺 Peninggalan Bersejarah</div>
+      <div id="dPen"></div>
+    </div>
+
+    <button class="btn-main" id="dStartBtn">🎮 Mulai Kuis Sekarang!</button>
+    <div style="height:20px;"></div>
+  </div>
+</div>
+
+<!-- ========== QUIZ ========== -->
+<div class="screen" id="sQuiz">
+  <div class="quiz">
+    <div class="quiz-top">
+      <button class="quiz-back" onclick="go('sHome')" title="Kembali ke menu">🏠</button>
+      <div class="quiz-kingdom" id="qBadge">Kutai</div>
+      <div class="prog-wrap"><div class="prog-fill" id="qProg" style="width:0%"></div></div>
+      <div class="qnum" id="qNum">1/5</div>
+    </div>
+
+    <div class="mascot-area">
+      <div class="mascot-emoji" id="qMascot">🧙</div>
+      <div class="speech-bubble" id="qSay">Yuk jawab pertanyaan ini! Kamu pasti bisa! 💪</div>
+    </div>
+
+    <div class="qbox" id="qText">Memuat soal...</div>
+    <div class="opts" id="qOpts"></div>
+    <div class="feedback" id="qFeed"></div>
+    <button class="btn-next" id="qNext" onclick="nextQ()">Lanjut ➡️</button>
+    <div style="height:20px;"></div>
+  </div>
+</div>
+
+<!-- ========== RESULT ========== -->
+<div class="screen" id="sRes">
+  <div class="res">
+    <div class="res-confetti" id="rConfetti">🎊🎉🎊</div>
+    <span class="res-trophy" id="rTrophy">🏆</span>
+    <div class="res-title" id="rTitle">Kuis Selesai!</div>
+    <div class="res-label">Skor kamu:</div>
+    <div class="res-score" id="rScore">0/5</div>
+    <div class="res-stars" id="rStars">⭐⭐⭐</div>
+    <div class="res-msg" id="rMsg"></div>
+
+    <div class="res-stat" id="rStat" style="display:none">
+      <div class="res-stat-title">👑 Koleksi Mahkota Kamu</div>
+      <div id="rStatContent"></div>
+    </div>
+
+    <div class="res-btns">
+      <button class="btn-main" onclick="retry()">🔄 Ulangi Kuis Ini</button>
+      <button class="btn-main outline" onclick="go('sHome')">🏠 Pilih Kerajaan Lain</button>
+    </div>
+    <div style="height:20px;"></div>
+  </div>
+</div>
+
+<script>
+  const KD = [
+    {
+      id: 'kutai',
+      name: 'Kutai',
+      emoji: '🏛️',
+      years: '±375 – 450 M',
+      color: '#FF8C00',
+      tagline: 'Kerajaan Hindu PERTAMA di Nusantara!',
+      lore: 'Kerajaan Kutai berdiri di tepi Sungai Mahakam, Kalimantan Timur. Ini adalah kerajaan Hindu paling tua di Indonesia lho! Raja Mulawarman terkenal banget karena super dermawan — beliau menyedekahkan 20.000 ekor sapi kepada para brahmana. Baik banget kan? 🐄',
+      facts: [
+        { l: '📍 Lokasi', v: 'Kalimantan Timur' },
+        { l: '🙏 Agama', v: 'Hindu (Siwa)' },
+        { l: '👑 Raja Terkenal', v: 'Mulawarman' },
+        { l: '📜 Bukti Sejarah', v: 'Prasasti Yupa (7 buah)' },
+      ],
+      pen: [
+        { i: '📜', t: 'Prasasti Yupa — 7 tiang batu bertulisan huruf Pallawa, bukti kerajaan Hindu tertua di Indonesia!' },
+        { i: '🐄', t: 'Sedekah 20.000 ekor sapi dari Raja Mulawarman kepada para brahmana dalam upacara besar.' },
+        { i: '🗺️', t: 'Nama "Kutai" masih dipakai sebagai nama kabupaten di Kalimantan Timur sampai sekarang.' },
+      ],
+      mascot: { idle: '🧙', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Kerajaan Kutai berdiri di tepi sungai apa? 🌊',
+          opts: ['Sungai Citarum', 'Sungai Kapuas', 'Sungai Mahakam', 'Sungai Musi'],
+          ans: 2,
+          explain: '✅ Betul banget! Sungai Mahakam di Kalimantan Timur adalah "rumah" Kerajaan Kutai. Sungai ini masih ada sampai sekarang lho!'
+        },
+        {
+          q: 'Peninggalan terpenting Kerajaan Kutai namanya apa? 📜',
+          opts: ['Candi Prambanan', 'Prasasti Yupa', 'Kitab Negarakertagama', 'Arca Ganesha'],
+          ans: 1,
+          explain: '✅ Prasasti Yupa! Ada 7 tiang batu dengan tulisan huruf Pallawa dari abad ke-4 M. Ini bukti kerajaan Hindu paling tua di seluruh Indonesia!'
+        },
+        {
+          q: 'Raja Kutai yang paling terkenal dan super dermawan itu siapa? 👑',
+          opts: ['Aswawarman', 'Kudungga', 'Mulawarman', 'Purnawarman'],
+          ans: 2,
+          explain: '✅ Raja Mulawarman! Beliau menyedekahkan 20.000 ekor sapi kepada para brahmana. Bayangkan, 20.000 sapi! Luar biasa baik hatinya ya 🐄'
+        },
+        {
+          q: 'Kerajaan Kutai menganut agama Hindu aliran apa? 🙏',
+          opts: ['Buddha Mahayana', 'Hindu aliran Siwa', 'Islam', 'Animisme'],
+          ans: 1,
+          explain: '✅ Hindu aliran Siwa! Ini terlihat dari nama raja-rajanya yang berakhiran "-warman" — ciri khas pengaruh budaya India.'
+        },
+        {
+          q: 'Kenapa Kutai disebut kerajaan tertua di Indonesia? 🤔',
+          opts: ['Punya candi terbesar', 'Punya prasasti tertua yang ditemukan', 'Rajanya paling banyak', 'Letaknya di pusat Indonesia'],
+          ans: 1,
+          explain: '✅ Karena Prasasti Yupa dari abad ke-4 M adalah bukti tertulis paling tua tentang kerajaan Hindu yang ditemukan di Indonesia!'
+        },
+      ]
+    },
+    {
+      id: 'tarumanegara',
+      name: 'Tarumanegara',
+      emoji: '🦶',
+      years: '±358 – 669 M',
+      color: '#5C6BC0',
+      tagline: 'Kerajaan Hindu tertua di Pulau Jawa!',
+      lore: 'Tarumanegara ada di Jawa Barat dan jadi kerajaan Hindu paling tua di Pulau Jawa. Raja Purnawarman super peduli sama rakyatnya — beliau bikin saluran air sepanjang 11 km biar sawah rakyat bisa diairi. Rajanya juga ninggalin jejak kaki di batu prasasti yang keren banget! 👣',
+      facts: [
+        { l: '📍 Lokasi', v: 'Jawa Barat' },
+        { l: '🙏 Agama', v: 'Hindu (Wisnu)' },
+        { l: '👑 Raja Terkenal', v: 'Purnawarman' },
+        { l: '📜 Bukti Sejarah', v: 'Prasasti Ciaruteun & Tugu' },
+      ],
+      pen: [
+        { i: '👣', t: 'Prasasti Ciaruteun — ada jejak kaki Raja Purnawarman yang disamakan dengan kaki Dewa Wisnu, keren!' },
+        { i: '💧', t: 'Prasasti Tugu — cerita soal pembangunan Saluran Gomati sepanjang 11 km untuk mengairi sawah rakyat.' },
+        { i: '🐘', t: 'Prasasti Kebon Kopi — bergambar telapak kaki gajah raja yang bernama Airawata.' },
+      ],
+      mascot: { idle: '🦅', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Kerajaan Tarumanegara ada di provinsi apa sekarang? 🗺️',
+          opts: ['Jawa Tengah', 'Jawa Timur', 'Jawa Barat', 'Banten'],
+          ans: 2,
+          explain: '✅ Jawa Barat! Tarumanegara berpusat di wilayah sekitar Sungai Citarum dan Ciliwung yang kini ada di Jawa Barat.'
+        },
+        {
+          q: 'Prasasti mana yang ada gambar telapak kaki Raja Purnawarman? 👣',
+          opts: ['Prasasti Tugu', 'Prasasti Ciaruteun', 'Prasasti Yupa', 'Prasasti Kedukan Bukit'],
+          ans: 1,
+          explain: '✅ Prasasti Ciaruteun! Jejak kaki sang raja diukir di batu dan disamakan dengan kaki Dewa Wisnu. Unik dan keren banget ya!'
+        },
+        {
+          q: 'Raja Purnawarman terkenal karena membangun apa untuk rakyatnya? 🏗️',
+          opts: ['Candi besar di Jawa', 'Armada kapal perang', 'Saluran irigasi 11 km', 'Tembok pertahanan kota'],
+          ans: 2,
+          explain: '✅ Saluran Gomati sepanjang 11 km! Ini dibuat untuk mengairi sawah rakyat. Bukti nyata bahwa Raja Purnawarman benar-benar peduli sama rakyatnya 💧'
+        },
+        {
+          q: 'Tarumanegara menganut agama Hindu aliran apa? 🙏',
+          opts: ['Siwa', 'Brahma', 'Wisnu', 'Tantrayana'],
+          ans: 2,
+          explain: '✅ Wisnu! Prasasti Ciaruteun menyebut jejak kaki raja seperti kaki Dewa Wisnu, sang pelindung alam semesta dalam kepercayaan Hindu.'
+        },
+        {
+          q: 'Prasasti Tugu berisi cerita tentang apa? 📜',
+          opts: ['Silsilah raja Kutai', 'Armada laut Sriwijaya', 'Penggalian saluran irigasi Gomati', 'Pembangunan Candi Borobudur'],
+          ans: 2,
+          explain: '✅ Prasasti Tugu adalah prasasti Tarumanegara yang paling panjang! Isinya tentang penggalian Saluran Gomati dan Candrabaga untuk kesejahteraan rakyat.'
+        },
+      ]
+    },
+    {
+      id: 'sriwijaya',
+      name: 'Sriwijaya',
+      emoji: '⛵',
+      years: '±671 – 1377 M',
+      color: '#00897B',
+      tagline: 'Penguasa lautan & pusat ilmu Buddha!',
+      lore: 'Sriwijaya adalah kerajaan yang jago banget di lautan! Mereka menguasai Selat Malaka — jalur perdagangan paling ramai di Asia. Ibukotanya di Palembang jadi pusat belajar agama Buddha paling terkenal. Biksu dari China namanya I-Tsing rela belajar di sini selama 10 tahun! ⛵',
+      facts: [
+        { l: '📍 Lokasi', v: 'Sumatera Selatan' },
+        { l: '🙏 Agama', v: 'Buddha Mahayana' },
+        { l: '👑 Raja Terkenal', v: 'Balaputradewa' },
+        { l: '📜 Bukti Sejarah', v: 'Prasasti Kedukan Bukit' },
+      ],
+      pen: [
+        { i: '📜', t: 'Prasasti Kedukan Bukit (682 M) — prasasti tertua di Sumatera, ditulis dalam bahasa Melayu Kuno!' },
+        { i: '🏯', t: 'Candi Muaro Jambi — kompleks candi Buddha terluas di Indonesia, luasnya sampai 11 km²! Wow!' },
+        { i: '📖', t: 'Catatan I-Tsing — biksu China yang belajar 10 tahun di Sriwijaya dan menulis tentang kejayaannya.' },
+      ],
+      mascot: { idle: '🧭', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Sriwijaya disebut kerajaan maritim karena apa? 🌊',
+          opts: ['Tentaranya paling besar', 'Menguasai jalur perdagangan Selat Malaka', 'Membangun candi di tengah laut', 'Rajanya sering pergi ke China'],
+          ans: 1,
+          explain: '✅ Sriwijaya menguasai Selat Malaka — jalur perdagangan paling penting yang menghubungkan India, China, dan seluruh Nusantara!'
+        },
+        {
+          q: 'Agama resmi Kerajaan Sriwijaya adalah? 🙏',
+          opts: ['Hindu Siwa', 'Hindu Wisnu', 'Buddha Mahayana', 'Islam'],
+          ans: 2,
+          explain: '✅ Buddha Mahayana! Sriwijaya menjadi pusat belajar agama Buddha paling terkenal di Asia Tenggara. Para sarjana dari mana-mana datang ke sini!'
+        },
+        {
+          q: 'Biksu China bernama I-Tsing terkenal karena apa? 📖',
+          opts: ['Memimpin serangan ke Sriwijaya', 'Belajar dan menulis tentang kejayaan Sriwijaya', 'Membangun candi di Palembang', 'Menjadi raja Sriwijaya'],
+          ans: 1,
+          explain: '✅ I-Tsing belajar di Sriwijaya sekitar tahun 670–695 M selama ±10 tahun! Catatan-catatannya jadi sumber penting sejarah Sriwijaya.'
+        },
+        {
+          q: 'Prasasti Kedukan Bukit (682 M) penting karena? 📜',
+          opts: ['Pertama kali memakai huruf Arab', 'Merupakan prasasti tertua di Sumatera', 'Berisi kisah Raja Mulawarman', 'Ditemukan di Jawa Barat'],
+          ans: 1,
+          explain: '✅ Prasasti Kedukan Bukit adalah prasasti tertua yang ditemukan di Sumatera, ditulis dalam bahasa Melayu Kuno dan huruf Pallawa!'
+        },
+        {
+          q: 'Kenapa Sriwijaya disebut "Pulau Emas" oleh pedagang asing? 💰',
+          opts: ['Istananya terbuat dari emas', 'Kekayaannya dari perdagangan yang luar biasa', 'Rajanya bernama Emas', 'Dekat lokasi tambang emas'],
+          ans: 1,
+          explain: '✅ Sriwijaya super kaya karena menguasai perdagangan rempah-rempah dan mengontrol Selat Malaka! Makanya disebut Suwarnadwipa = Pulau Emas 💰'
+        },
+      ]
+    },
+    {
+      id: 'kalingga',
+      name: 'Kalingga',
+      emoji: '👸',
+      years: '±594 – 695 M',
+      color: '#8E24AA',
+      tagline: 'Dipimpin Ratu paling tegas se-Nusantara!',
+      lore: 'Kalingga ada di Jawa Tengah dan punya pemimpin yang luar biasa — seorang RATU bernama Shima! Ratu Shima terkenal banget karena hukumnya super tegas soal kejujuran. Katanya ada tas emas diletakkan di jalan, dan selama 3 TAHUN tidak ada yang berani mengambilnya. Serem sekaligus keren ya! 👸',
+      facts: [
+        { l: '📍 Lokasi', v: 'Jawa Tengah' },
+        { l: '🙏 Agama', v: 'Hindu & Buddha' },
+        { l: '👑 Pemimpin Terkenal', v: 'Ratu Shima' },
+        { l: '📜 Bukti Sejarah', v: 'Prasasti Tuk Mas & Berita Tang' },
+      ],
+      pen: [
+        { i: '👸', t: 'Ratu Shima — salah satu pemimpin perempuan pertama dan paling tegas dalam sejarah Nusantara!' },
+        { i: '💰', t: 'Legenda tas emas di jalan yang tidak berani diambil siapapun selama 3 tahun karena takut hukum Ratu Shima.' },
+        { i: '📜', t: 'Prasasti Tuk Mas ditemukan di lereng Gunung Merbabu sebagai bukti keberadaan Kalingga.' },
+      ],
+      mascot: { idle: '👸', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Siapakah pemimpin paling terkenal dari Kerajaan Kalingga? 👑',
+          opts: ['Raja Jayabaya', 'Ratu Shima', 'Ratu Tribhuwana', 'Raja Purnawarman'],
+          ans: 1,
+          explain: '✅ Ratu Shima! Beliau adalah pemimpin perempuan yang luar biasa tegas dan adil. Hukumnya sangat keras untuk pelaku kejahatan, terutama pencurian!'
+        },
+        {
+          q: 'Kerajaan Kalingga berada di pulau apa? 🗺️',
+          opts: ['Sumatra', 'Kalimantan', 'Jawa', 'Bali'],
+          ans: 2,
+          explain: '✅ Jawa! Tepatnya di Jawa Tengah, diperkirakan di sekitar daerah Jepara atau Pekalongan sekarang.'
+        },
+        {
+          q: 'Legenda tas emas di Kalingga menceritakan tentang apa? 💰',
+          opts: ['Raja yang sangat kaya', 'Hukum yang tegas sehingga tak ada yang berani mencuri', 'Upacara keagamaan Hindu', 'Hadiah dari raja India'],
+          ans: 1,
+          explain: '✅ Tas emas diletakkan di jalan dan selama 3 tahun tidak ada yang berani mengambilnya! Ini bukti betapa tegasnya hukum Ratu Shima dan betapa jujurnya rakyat Kalingga.'
+        },
+        {
+          q: 'Prasasti Tuk Mas dari Kerajaan Kalingga ditemukan di mana? 📜',
+          opts: ['Tepi Sungai Musi', 'Lereng Gunung Merbabu', 'Pantai Utara Jawa', 'Goa di Kalimantan'],
+          ans: 1,
+          explain: '✅ Prasasti Tuk Mas ditemukan di lereng Gunung Merbabu, Jawa Tengah! Prasasti ini menggunakan huruf Pallawa dan bahasa Sansekerta.'
+        },
+        {
+          q: 'Informasi tentang Kalingga banyak diperoleh dari catatan negara mana? 🇨🇳',
+          opts: ['India', 'Arab', 'Tiongkok (China)', 'Persia'],
+          ans: 2,
+          explain: '✅ Catatan dari Dinasti Tang, Tiongkok! Para utusan dan biksu Tiongkok mencatat keberadaan Kalingga sebagai kerajaan makmur di Jawa sekitar abad ke-7.'
+        },
+      ]
+    },
+    {
+      id: 'mataram-kuno',
+      name: 'Mataram Kuno',
+      emoji: '🛕',
+      years: '±732 – 929 M',
+      color: '#6D4C41',
+      tagline: 'Pencipta Borobudur & Prambanan yang epik!',
+      lore: 'Mataram Kuno punya prestasi yang bikin geleng kepala — membangun Candi Borobudur (terbesar di dunia!) DAN Candi Prambanan dalam satu era! Yang bikin unik, ada dua dinasti berbeda: Sanjaya (Hindu) dan Syailendra (Buddha) yang hidup damai berdampingan, bahkan saling menikah! Rukun banget ya! 🛕',
+      facts: [
+        { l: '📍 Lokasi', v: 'Jawa Tengah' },
+        { l: '🙏 Agama', v: 'Hindu & Buddha' },
+        { l: '👑 Dinasti', v: 'Sanjaya & Syailendra' },
+        { l: '📜 Bukti Sejarah', v: 'Candi Borobudur & Prambanan' },
+      ],
+      pen: [
+        { i: '🛕', t: 'Candi Borobudur — candi Buddha TERBESAR di seluruh dunia, Warisan Dunia UNESCO! Dibangun Dinasti Syailendra.' },
+        { i: '🏯', t: 'Candi Prambanan — candi Hindu termegah di Indonesia, juga Warisan Dunia UNESCO! Dibangun Dinasti Sanjaya.' },
+        { i: '🌋', t: 'Ibukota dipindah ke Jawa Timur sekitar 929 M, diduga karena letusan dahsyat Gunung Merapi!' },
+      ],
+      mascot: { idle: '🛕', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Candi Borobudur dibangun oleh dinasti mana di Mataram Kuno? 🛕',
+          opts: ['Dinasti Sanjaya', 'Dinasti Syailendra', 'Dinasti Isyana', 'Dinasti Warmadewa'],
+          ans: 1,
+          explain: '✅ Dinasti Syailendra! Mereka penganut Buddha Mahayana yang membangun Borobudur sebagai candi Buddha terbesar di dunia pada abad ke-8!'
+        },
+        {
+          q: 'Candi Prambanan adalah candi untuk agama apa? 🙏',
+          opts: ['Buddha', 'Islam', 'Hindu', 'Animisme'],
+          ans: 2,
+          explain: '✅ Hindu! Candi Prambanan didedikasikan untuk Trimurti: Brahma, Wisnu, dan Siwa. Dibangun oleh Dinasti Sanjaya yang beragama Hindu.'
+        },
+        {
+          q: 'Keunikan Mataram Kuno dibanding kerajaan lain adalah... 🤝',
+          opts: ['Rajanya perempuan semua', 'Dua dinasti berbeda agama hidup rukun berdampingan', 'Menguasai seluruh laut Nusantara', 'Tidak punya candi'],
+          ans: 1,
+          explain: '✅ Luar biasa! Dinasti Sanjaya (Hindu) dan Syailendra (Buddha) hidup damai berdampingan, bahkan saling menikah antar dinasti. Bukti toleransi beragama sejak dulu!'
+        },
+        {
+          q: 'Kenapa ibukota Mataram Kuno dipindah ke Jawa Timur sekitar 929 M? 🌋',
+          opts: ['Diserang musuh dari laut', 'Diduga karena letusan Gunung Merapi', 'Rajanya ingin pindah ke pantai', 'Kehabisan bahan makanan'],
+          ans: 1,
+          explain: '✅ Diduga karena letusan dahsyat Gunung Merapi! Bencana alam ini mendorong pusat kerajaan pindah ke Jawa Timur di bawah Dinasti Isyana.'
+        },
+        {
+          q: 'Borobudur dan Prambanan kini berstatus sebagai apa? 🌏',
+          opts: ['Cagar Alam Nasional', 'Warisan Dunia UNESCO', 'Museum Negara', 'Situs Militer'],
+          ans: 1,
+          explain: '✅ Warisan Dunia UNESCO! Keduanya diakui dunia sebagai mahakarya arsitektur yang luar biasa dan harus dijaga untuk generasi mendatang. Kebanggaan Indonesia!'
+        },
+      ]
+    },
+    {
+      id: 'kediri',
+      name: 'Kediri',
+      emoji: '🔮',
+      years: '±1042 – 1222 M',
+      color: '#2E7D32',
+      tagline: 'Kerajaan sastra & ramalan legendaris!',
+      lore: 'Kediri ada di Jawa Timur dan era ini jadi zaman keemasan sastra Jawa! Banyak karya sastra hebat lahir di sini, seperti Kakawin Bharatayudha. Yang paling terkenal adalah Raja Jayabaya yang konon punya kemampuan meramal masa depan — termasuk katanya meramalkan Indonesia akan dijajah lalu merdeka! 🔮',
+      facts: [
+        { l: '📍 Lokasi', v: 'Jawa Timur' },
+        { l: '🙏 Agama', v: 'Hindu (Wisnu)' },
+        { l: '👑 Raja Terkenal', v: 'Jayabaya' },
+        { l: '📜 Bukti Sejarah', v: 'Prasasti Sirah Keting & Kakawin' },
+      ],
+      pen: [
+        { i: '🔮', t: 'Ramalan Jayabaya — ramalan tentang masa depan Nusantara yang masih diperbincangkan sampai sekarang!' },
+        { i: '📚', t: 'Kakawin Bharatayudha — karya sastra Jawa Kuno tentang perang Bharatayuddha, capolavoro Kediri!' },
+        { i: '🌾', t: 'Kediri jadi penghasil beras terbesar di Jawa — kerajaan agraris yang sangat makmur dan kuat.' },
+      ],
+      mascot: { idle: '🔮', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Raja Kediri yang terkenal karena ramalannya adalah siapa? 🔮',
+          opts: ['Raja Kertajaya', 'Raja Jayabaya', 'Raja Airlangga', 'Raja Dharmawangsa'],
+          ans: 1,
+          explain: '✅ Raja Jayabaya! Beliau terkenal dengan "Ramalan Jayabaya" yang konon meramalkan berbagai peristiwa masa depan Nusantara, termasuk penjajahan dan kemerdekaan!'
+        },
+        {
+          q: 'Era Kediri dikenal sebagai masa keemasan apa? ✍️',
+          opts: ['Pelayaran dan perdagangan', 'Sastra Jawa Kuno', 'Arsitektur candi', 'Ilmu pengetahuan matematika'],
+          ans: 1,
+          explain: '✅ Sastra Jawa Kuno! Banyak kakawin (puisi epik Jawa) lahir di era Kediri, termasuk Bharatayudha, Smaradahana, dan Gatotkacasraya!'
+        },
+        {
+          q: 'Kerajaan Kediri runtuh karena dikalahkan oleh siapa? ⚔️',
+          opts: ['Gajah Mada dari Majapahit', 'Ken Arok pendiri Singhasari', 'Tentara Mongol dari China', 'Raja Airlangga'],
+          ans: 1,
+          explain: '✅ Ken Arok! Ia mengalahkan Raja Kertajaya (raja terakhir Kediri) dalam Pertempuran Ganter tahun 1222 M, lalu mendirikan Kerajaan Singhasari.'
+        },
+        {
+          q: 'Kerajaan Kediri adalah penghasil apa yang terbesar di Jawa? 🌾',
+          opts: ['Emas dan perak', 'Rempah-rempah', 'Beras (kerajaan agraris)', 'Kain sutra'],
+          ans: 2,
+          explain: '✅ Beras! Kediri adalah kerajaan agraris (pertanian) yang sangat makmur. Wilayahnya yang subur di Jawa Timur menghasilkan beras dalam jumlah besar.'
+        },
+        {
+          q: 'Kakawin Bharatayudha adalah... 📜',
+          opts: ['Prasasti tentang Raja Kediri', 'Karya sastra tentang kisah perang epik', 'Catatan perjalanan pedagang India', 'Kitab hukum kerajaan'],
+          ans: 1,
+          explain: '✅ Kakawin Bharatayudha adalah karya sastra Jawa Kuno berupa puisi epik yang menceritakan kisah perang besar antara Pandawa dan Kurawa, ditulis di era Kediri!'
+        },
+      ]
+    },
+    {
+      id: 'singhasari',
+      name: 'Singhasari',
+      emoji: '⚔️',
+      years: '1222 – 1292 M',
+      color: '#B71C1C',
+      tagline: 'Dari rakyat biasa jadi raja — penuh drama!',
+      lore: 'Singhasari punya kisah yang paling dramatis! Pendirinya Ken Arok adalah rakyat biasa yang naik jadi raja dengan cara kontroversial — memakai Keris Mpu Gandring yang legendaris! Seru lagi, Raja Kertanagara dengan berani menolak dan bahkan menghina utusan Kublai Khan dari Mongol. Nekat banget! ⚔️',
+      facts: [
+        { l: '📍 Lokasi', v: 'Jawa Timur (Malang)' },
+        { l: '🙏 Agama', v: 'Hindu-Siwa Buddha' },
+        { l: '👑 Pendiri', v: 'Ken Arok' },
+        { l: '👑 Raja Terbesar', v: 'Kertanagara' },
+      ],
+      pen: [
+        { i: '🗡️', t: 'Keris Mpu Gandring — keris legendaris bertuah yang konon membunuh penciptanya dan akhirnya juga membunuh Ken Arok!' },
+        { i: '🗿', t: 'Candi Singhasari di Malang — tempat pemakaman para raja Singhasari, masih bisa dikunjungi sekarang.' },
+        { i: '🌏', t: 'Ekspedisi Pamalayu (1275 M) — Kertanagara mengirim pasukan ke Sumatra untuk memperluas pengaruh.' },
+      ],
+      mascot: { idle: '⚔️', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Siapakah pendiri Kerajaan Singhasari? 👑',
+          opts: ['Raden Wijaya', 'Gajah Mada', 'Ken Arok', 'Kertanagara'],
+          ans: 2,
+          explain: '✅ Ken Arok! Beliau berasal dari rakyat biasa yang berhasil mendirikan Singhasari tahun 1222 M setelah mengalahkan Kerajaan Kediri dalam Pertempuran Ganter.'
+        },
+        {
+          q: 'Keris Mpu Gandring dalam sejarah Singhasari terkenal karena apa? 🗡️',
+          opts: ['Terbuat dari emas murni', 'Keris bertuah yang akhirnya membunuh pemesannya (Ken Arok) juga', 'Dipakai Gajah Mada berperang', 'Hadiah dari Raja India'],
+          ans: 1,
+          explain: '✅ Keris Mpu Gandring dikutuk oleh pembuatnya (Mpu Gandring) saat dibunuh Ken Arok! Kutukan itu menjadi kenyataan — keris itu akhirnya dipakai untuk membunuh Ken Arok juga!'
+        },
+        {
+          q: 'Raja Kertanagara dari Singhasari terkenal karena keberanian apa? 😤',
+          opts: ['Membangun candi terbesar di Jawa', 'Menolak dan menghina utusan Kublai Khan dari Mongol', 'Menaklukkan seluruh Sumatra', 'Memimpin armada laut terbesar'],
+          ans: 1,
+          explain: '✅ Kertanagara menolak tunduk pada Kublai Khan dan bahkan melukai/menghina utusannya! Ini membuat Mongol marah dan mengirim pasukan ke Jawa — tapi akhirnya berhasil diusir oleh Raden Wijaya!'
+        },
+        {
+          q: 'Ekspedisi Pamalayu (1275 M) dilakukan Singhasari untuk tujuan apa? 🚢',
+          opts: ['Berdagang rempah-rempah ke India', 'Memperluas pengaruh ke Sumatra', 'Menyerang Kerajaan Sriwijaya', 'Mencari emas di Kalimantan'],
+          ans: 1,
+          explain: '✅ Ekspedisi Pamalayu dikirim oleh Raja Kertanagara ke Sumatra untuk menjalin hubungan dan memperluas pengaruh politik Singhasari ke luar Jawa!'
+        },
+        {
+          q: 'Di kota mana sekarang terdapat Candi Singhasari sebagai peninggalannya? 🗿',
+          opts: ['Surabaya', 'Malang', 'Mojokerto', 'Kediri'],
+          ans: 1,
+          explain: '✅ Malang, Jawa Timur! Candi Singhasari berlokasi di Singosari, Malang dan diperkirakan sebagai tempat pemakaman raja-raja Singhasari, terutama Kertanagara.'
+        },
+      ]
+    },
+    {
+      id: 'majapahit',
+      name: 'Majapahit',
+      emoji: '👑',
+      years: '1293 – 1527 M',
+      color: '#C62828',
+      tagline: 'Kerajaan terbesar di seluruh Nusantara!',
+      lore: 'Majapahit adalah kerajaan paling besar dan paling kuat yang pernah berdiri di Nusantara! Patih Gajah Mada bersumpah akan menyatukan seluruh kepulauan — dan berhasil! Yang paling keren: semboyan "Bhinneka Tunggal Ika" yang kita pakai di lambang Garuda Pancasila berasal dari zaman Majapahit! 🇮🇩',
+      facts: [
+        { l: '📍 Lokasi', v: 'Jawa Timur (Mojokerto)' },
+        { l: '🙏 Agama', v: 'Hindu-Buddha' },
+        { l: '👑 Raja Terkenal', v: 'Hayam Wuruk' },
+        { l: '⚔️ Patih Terkenal', v: 'Gajah Mada' },
+      ],
+      pen: [
+        { i: '🏯', t: 'Candi Trowulan — sisa-sisa ibu kota Majapahit di Mojokerto, Jawa Timur, masih bisa dikunjungi!' },
+        { i: '📖', t: 'Kitab Negarakertagama oleh Mpu Prapanca — melukiskan kejayaan Majapahit di era Raja Hayam Wuruk.' },
+        { i: '🇮🇩', t: 'Kitab Sutasoma oleh Mpu Tantular — sumber semboyan "Bhinneka Tunggal Ika" yang dipakai Indonesia!' },
+      ],
+      mascot: { idle: '⚔️', correct: '🥳', wrong: '😅', ask: '🤔' },
+      quiz: [
+        {
+          q: 'Semboyan "Bhinneka Tunggal Ika" berasal dari kitab apa? 📖',
+          opts: ['Negarakertagama', 'Sutasoma', 'Ramayana', 'Mahabharata'],
+          ans: 1,
+          explain: '✅ Kitab Sutasoma karya Mpu Tantular! Artinya "Berbeda-beda tetapi tetap satu jua". Kini jadi semboyan bangsa Indonesia di lambang Garuda Pancasila! 🇮🇩'
+        },
+        {
+          q: 'Sumpah Palapa yang terkenal itu diucapkan oleh siapa? ⚔️',
+          opts: ['Raja Hayam Wuruk', 'Patih Gajah Mada', 'Mpu Prapanca', 'Raden Wijaya'],
+          ans: 1,
+          explain: '✅ Patih Gajah Mada! Beliau bersumpah tidak akan menikmati rempah-rempah (palapa) sebelum berhasil menyatukan seluruh Nusantara. Dan beliau berhasil!'
+        },
+        {
+          q: 'Kitab Negarakertagama ditulis oleh siapa? ✍️',
+          opts: ['Mpu Tantular', 'Mpu Prapanca', 'Gajah Mada', 'Hayam Wuruk'],
+          ans: 1,
+          explain: '✅ Mpu Prapanca! Kitab ini berisi cerita tentang perjalanan Raja Hayam Wuruk dan melukiskan kejayaan Majapahit dengan sangat lengkap.'
+        },
+        {
+          q: 'Ibu kota Kerajaan Majapahit berada di mana? 🏯',
+          opts: ['Palembang', 'Cirebon', 'Trowulan, Mojokerto', 'Tuban'],
+          ans: 2,
+          explain: '✅ Trowulan di Mojokerto, Jawa Timur! Sisa-sisa kota kerajaan Majapahit masih bisa ditemukan dan dikunjungi sampai sekarang lho!'
+        },
+        {
+          q: 'Majapahit mencapai puncak kejayaan di masa siapa? 🌟',
+          opts: ['Raden Wijaya & Ken Arok', 'Hayam Wuruk & Gajah Mada', 'Balaputradewa & I-Tsing', 'Mulawarman & Purnawarman'],
+          ans: 1,
+          explain: '✅ Raja Hayam Wuruk bersama Patih Gajah Mada! Di abad ke-14, hampir seluruh wilayah Nusantara berada di bawah kekuasaan Majapahit!'
+        },
+      ]
+    },
+  ];
+
+  let STATE = {
+    crowns: {},
+    totalScore: 0,
+    kid: null,
+    qi: 0,
+    qs: 0,
+    answered: false,
+  };
+
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('on'));
+    document.getElementById(id).classList.add('on');
+    if (id === 'sHome') renderHome();
+    window.scrollTo(0, 0);
+  }
+
+  function renderHome() {
+    document.getElementById('hScore').textContent = STATE.totalScore;
+    const crownCount = Object.keys(STATE.crowns).length;
+    document.getElementById('hCrown').textContent = crownCount + '/8';
+    document.getElementById('hLevel').textContent = crownCount + 1;
+
+    const list = document.getElementById('kList');
+    list.innerHTML = '';
+    KD.forEach(k => {
+      const done = !!STATE.crowns[k.id];
+      const d = document.createElement('div');
+      d.className = 'kcard' + (done ? ' done' : '');
+      d.innerHTML = `
+        <div class="kcard-emoji">${k.emoji}</div>
+        <div class="kcard-info">
+          <div class="kcard-name">${k.name}</div>
+          <div class="kcard-desc">${k.years}<br>${k.tagline}</div>
+        </div>
+        <div class="kcard-right">
+          <div class="kcard-crown">${done ? '👑' : '🔓'}</div>
+          <div class="kcard-arrow">›</div>
+        </div>
+      `;
+      d.onclick = () => openDet(k.id);
+      list.appendChild(d);
+    });
+  }
+
+  function openDet(id) {
+    const k = KD.find(x => x.id === id);
+    STATE.kid = id;
+    document.getElementById('dAva').textContent = k.emoji;
+    document.getElementById('dName').textContent = 'Kerajaan ' + k.name;
+    document.getElementById('dTag').textContent = k.tagline;
+    document.getElementById('dLore').textContent = k.lore;
+    document.getElementById('dFacts').innerHTML = k.facts.map(f =>
+      `<div class="fact"><div class="fact-lbl">${f.l}</div><div class="fact-val">${f.v}</div></div>`
+    ).join('');
+    document.getElementById('dPen').innerHTML = k.pen.map(p =>
+      `<div class="pen-item"><span class="pen-dot">${p.i}</span><span>${p.t}</span></div>`
+    ).join('');
+    document.getElementById('dStartBtn').onclick = () => startQuiz(id);
+    go('sDet');
+  }
+
+  function startQuiz(id) {
+    STATE.kid = id;
+    STATE.qi = 0;
+    STATE.qs = 0;
+    STATE.answered = false;
+    renderQ();
+    go('sQuiz');
+  }
+
+  function renderQ() {
+    const k = KD.find(x => x.id === STATE.kid);
+    const q = k.quiz[STATE.qi];
+    const tot = k.quiz.length;
+    const m = k.mascot;
+
+    document.getElementById('qBadge').textContent = k.emoji + ' ' + k.name;
+    document.getElementById('qNum').textContent = (STATE.qi + 1) + '/' + tot;
+    document.getElementById('qProg').style.width = (STATE.qi / tot * 100) + '%';
+    document.getElementById('qMascot').textContent = m.ask;
+    document.getElementById('qSay').textContent = 'Pertanyaan ' + (STATE.qi + 1) + ' dari ' + tot + ' — kamu pasti bisa! 💪';
+    document.getElementById('qText').textContent = q.q;
+    document.getElementById('qFeed').className = 'feedback';
+    document.getElementById('qFeed').textContent = '';
+    document.getElementById('qNext').style.display = 'none';
+    STATE.answered = false;
+
+    const opts = document.getElementById('qOpts');
+    opts.innerHTML = '';
+    const labels = ['A', 'B', 'C', 'D'];
+    q.opts.forEach((o, i) => {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = labels[i] + '. ' + o;
+      b.onclick = () => pick(i);
+      opts.appendChild(b);
+    });
+  }
+
+  function pick(idx) {
+    if (STATE.answered) return;
+    STATE.answered = true;
+    const k = KD.find(x => x.id === STATE.kid);
+    const q = k.quiz[STATE.qi];
+    const m = k.mascot;
+    const btns = document.querySelectorAll('.opt');
+
+    btns.forEach((b, i) => {
+      b.disabled = true;
+      if (i === q.ans) b.classList.add('correct');
+      else if (i === idx && idx !== q.ans) b.classList.add('wrong');
+    });
+
+    const ok = idx === q.ans;
+    if (ok) STATE.qs++;
+
+    const fb = document.getElementById('qFeed');
+    fb.className = 'feedback on ' + (ok ? 'ok' : 'no');
+    fb.textContent = q.explain;
+    document.getElementById('qMascot').textContent = ok ? m.correct : m.wrong;
+    document.getElementById('qSay').textContent = ok
+      ? '🎉 Yesss! Kamu keren banget!'
+      : '😅 Hampir! Baca penjelasannya ya~';
+    document.getElementById('qNext').style.display = 'block';
+  }
+
+  function nextQ() {
+    const k = KD.find(x => x.id === STATE.kid);
+    STATE.qi++;
+    if (STATE.qi < k.quiz.length) {
+      renderQ();
+    } else {
+      showRes();
+    }
+  }
+
+  function showRes() {
+    const k = KD.find(x => x.id === STATE.kid);
+    const tot = k.quiz.length;
+    const sc = STATE.qs;
+    const pct = sc / tot;
+
+    let stars, trophy, title, msg, confetti;
+    if (pct === 1) {
+      stars = '⭐⭐⭐⭐⭐'; trophy = '👑'; title = 'SEMPURNA!!!';
+      msg = 'WOW! Nilai sempurna! Kamu adalah ahli sejarah Kerajaan ' + k.name + '! Raja/Ratu pasti bangga! 🎊';
+      confetti = '🎊🎉🎊🎉🎊';
+    } else if (pct >= 0.8) {
+      stars = '⭐⭐⭐'; trophy = '🏆'; title = 'Luar Biasa!';
+      msg = 'Kamu menguasai sejarah Kerajaan ' + k.name + ' dengan sangat baik! Mahkota berhasil didapat! 👑';
+      confetti = '🎉🎊🎉';
+    } else if (pct >= 0.6) {
+      stars = '⭐⭐'; trophy = '🥈'; title = 'Bagus!';
+      msg = 'Hampir dapat mahkota nih! Baca lagi materinya lalu coba ulangi kuisnya. Kamu pasti bisa! 💪';
+      confetti = '✨⭐✨';
+    } else {
+      stars = '⭐'; trophy = '📚'; title = 'Ayo Semangat!';
+      msg = 'Jangan menyerah! Baca dulu materinya secara perlahan, pasti ngerti kok! Semangat! 😊';
+      confetti = '📚💡📚';
+    }
+
+    if (pct >= 0.8) {
+      STATE.crowns[k.id] = stars;
+      STATE.totalScore += sc * 10;
+    } else {
+      STATE.totalScore += sc * 3;
+    }
+
+    document.getElementById('rConfetti').textContent = confetti;
+    document.getElementById('rTrophy').textContent = trophy;
+    document.getElementById('rTitle').textContent = title;
+    document.getElementById('rScore').textContent = sc + '/' + tot;
+    document.getElementById('rStars').textContent = stars;
+    document.getElementById('rMsg').textContent = msg;
+
+    const rStat = document.getElementById('rStat');
+    if (Object.keys(STATE.crowns).length > 0) {
+      rStat.style.display = 'block';
+      document.getElementById('rStatContent').innerHTML = KD.map(kk => {
+        const c = STATE.crowns[kk.id];
+        return c
+          ? `<div class="rs-row"><span>${kk.emoji} ${kk.name}</span><span>${c}</span></div>`
+          : '';
+      }).join('');
+    }
+
+    go('sRes');
+  }
+
+  function retry() {
+    startQuiz(STATE.kid);
+  }
+
+  renderHome();
+</script>
+</body>
+</html>
